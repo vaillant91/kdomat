@@ -6,7 +6,7 @@ Une petite expérience web en français : une licorne pastel en 3D, avec un bout
 
 - `index.html` : la licorne 3D. Sur une tablette Android compatible, touche **« La faire apparaître dans ma chambre »** pour lancer la réalité augmentée.
 - `carte.html` : la carte Secret Santa à imprimer. Son QR code renvoie automatiquement vers `index.html` sur le même site.
-- `assets/licorne-magique.glb` : le modèle 3D de la licorne.
+- `assets/licorne-magique.glb` : le modèle 3D de la licorne, versionné avec le site pour être disponible aussi bien avec une publication depuis la branche qu'avec GitHub Actions.
 
 ## Publication avec GitHub Pages
 

@@ -112,7 +112,7 @@
           interaction-prompt="auto"
           loading="eager">
           <button slot="ar-button" id="ar-button">✨ La faire apparaître dans ma chambre</button>
-          <div slot="poster" style="font-weight:900;padding:25px;text-align:center;">Préparation de la magie… ✨</div>
+          <div slot="poster" id="model-poster" style="font-weight:900;padding:25px;text-align:center;">Préparation de la magie… ✨</div>
         </model-viewer>
       </div>
       <p class="hint" id="model-status" role="status" aria-live="polite">⏳ Préparation de la licorne…</p>
@@ -128,13 +128,15 @@
       (() => {
         const viewer = document.getElementById("unicorn");
         const status = document.getElementById("model-status");
+        const poster = document.getElementById("model-poster");
         const say = (message) => { status.textContent = message; };
+        const fail = (message) => { say(message); poster.textContent = message; };
 
         window.addEventListener("model-viewer-library-ready", () => {
           say("✨ La licorne arrive… chargement du modèle 3D.");
         });
         window.addEventListener("model-viewer-library-error", () => {
-          say("Impossible de charger le moteur 3D. Vérifie la connexion Internet de la tablette, puis actualise la page.");
+          fail("Impossible de charger le moteur 3D. Vérifie la connexion Internet de la tablette, puis actualise la page.");
         });
 
         viewer.addEventListener("progress", (event) => {
@@ -146,9 +148,9 @@
         });
         viewer.addEventListener("error", (event) => {
           if (event.detail && event.detail.type === "webglcontextlost") {
-            say("La tablette a interrompu l’affichage 3D. Ferme les autres applications puis recharge la page.");
+            fail("La tablette a interrompu l’affichage 3D. Ferme les autres applications puis recharge la page.");
           } else {
-            say("Le moteur 3D est chargé, mais le fichier de la licorne n’a pas pu être lu. Vérifie ta connexion puis actualise.");
+            fail("Le moteur 3D est chargé, mais le fichier de la licorne n’a pas pu être lu. Vérifie ta connexion puis actualise.");
           }
         });
 
@@ -161,11 +163,11 @@
 
         setTimeout(() => {
           if (!customElements.get("model-viewer")) {
-            say("Le moteur 3D ne répond pas. Le réseau de la tablette bloque peut-être le CDN.");
+            fail("Le moteur 3D ne répond pas. Le réseau de la tablette bloque peut-être le CDN.");
           } else if (viewer.loaded) {
             say("🦄 La licorne est prête ! Tu peux la faire tourner avec ton doigt.");
           } else {
-            say("Le moteur 3D est prêt, mais le modèle ne se charge pas. Vérifie ta connexion et ouvre directement le fichier 3D pour tester.");
+            fail("Le moteur 3D est prêt, mais le modèle ne se charge pas. Vérifie ta connexion et ouvre directement le fichier 3D pour tester.");
           }
         }, 12000);
       })();
