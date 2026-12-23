@@ -9,7 +9,54 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <script>
+    // Load the official model-viewer library from Google's CDN, then jsDelivr as fallback.
+    (() => {
+      const sources = [
+        "https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js",
+        "https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"
+      ];
+      let index = 0;
+      const signal = (name) => window.dispatchEvent(new Event(name));
+      const loadNext = () => {
+        if (customElements.get("model-viewer")) {
+          signal("model-viewer-library-ready");
+          return;
+        }
+        if (index >= sources.length) {
+          signal("model-viewer-library-error");
+          return;
+        }
+        const script = document.createElement("script");
+        script.type = "module";
+        script.src = sources[index++];
+        let timeout = setTimeout(() => {
+          if (!customElements.get("model-viewer")) {
+            script.remove();
+            loadNext();
+          }
+        }, 8000);
+        script.onload = () => {
+          if (customElements.get("model-viewer")) {
+            clearTimeout(timeout);
+            signal("model-viewer-library-ready");
+          } else {
+            customElements.whenDefined("model-viewer").then(() => {
+              clearTimeout(timeout);
+              signal("model-viewer-library-ready");
+            });
+          }
+        };
+        script.onerror = () => {
+          clearTimeout(timeout);
+          script.remove();
+          loadNext();
+        };
+        document.head.appendChild(script);
+      };
+      loadNext();
+    })();
+  </script>
   <style>
     :root { --ink:#55446f; --pink:#ffb6d8; --purple:#bda4ff; --mint:#b8f1e4; --cream:#fffaf0; }
     * { box-sizing:border-box; }
@@ -48,7 +95,7 @@
       <div class="model-stage">
         <model-viewer
           id="unicorn"
-          src="assets/licorne-magique.glb"
+          src="./assets/licorne-magique.glb"
           alt="Une petite licorne blanche aux crins roses, violets et menthe, avec une corne dorée, debout sur un nuage."
           camera-controls
           auto-rotate
@@ -68,7 +115,7 @@
           <div slot="poster" style="font-weight:900;padding:25px;text-align:center;">Préparation de la magie… ✨</div>
         </model-viewer>
       </div>
-      <p class="hint">Tu peux faire tourner la licorne avec ton doigt pour la regarder sous tous les angles.</p>
+      <p class="hint" id="model-status" role="status" aria-live="polite">⏳ Préparation de la licorne…</p>
       <div class="steps">
         <div class="step"><span class="emoji">👆</span><div><strong>1. Regarde-la</strong><span>Fais tourner le modèle en 3D.</span></div></div>
         <div class="step"><span class="emoji">📱</span><div><strong>2. Appuie sur le bouton</strong><span>Choisis « Voir dans mon espace » si Android le propose.</span></div></div>
@@ -77,6 +124,43 @@
       <p class="message">✨ Pssst… elle est venue spécialement pour toi ! ✨</p>
       <p class="tiny">La réalité augmentée dépend de la compatibilité de la tablette Android. Si elle n'est pas compatible, la licorne reste visible et manipulable en 3D sur cette page.</p>
     </section>
+    <script>
+      (() => {
+        const viewer = document.getElementById("unicorn");
+        const status = document.getElementById("model-status");
+        const say = (message) => { status.textContent = message; };
+
+        window.addEventListener("model-viewer-library-ready", () => {
+          say("✨ La licorne arrive… chargement du modèle 3D.");
+        });
+        window.addEventListener("model-viewer-library-error", () => {
+          say("Impossible de charger le moteur 3D. Vérifie la connexion Internet de la tablette, puis actualise la page.");
+        });
+
+        viewer.addEventListener("progress", (event) => {
+          const progress = Math.round((event.detail.totalProgress || 0) * 100);
+          say("✨ Chargement de la licorne : " + progress + " %");
+        });
+        viewer.addEventListener("load", () => {
+          say("🦄 La licorne est prête ! Tu peux la faire tourner avec ton doigt.");
+        });
+        viewer.addEventListener("error", (event) => {
+          if (event.detail && event.detail.type === "webglcontextlost") {
+            say("La tablette a interrompu l’affichage 3D. Ferme les autres applications puis recharge la page.");
+          } else {
+            say("Le moteur 3D est chargé, mais le fichier de la licorne n’a pas pu être lu. Vérifie ta connexion puis actualise.");
+          }
+        });
+
+        setTimeout(() => {
+          if (!customElements.get("model-viewer")) {
+            say("Le moteur 3D ne répond pas. Le réseau de la tablette bloque peut-être le CDN.");
+          } else if (!viewer.loaded) {
+            say("Le moteur 3D est prêt, mais le modèle ne se charge pas. Essaie de recharger la page.");
+          }
+        }, 12000);
+      })();
+    </script>
     <footer>Une petite création magique faite avec beaucoup d'imagination 💗</footer>
   </main>
 </body>
