@@ -107,7 +107,7 @@
           camera-orbit="0deg 72deg 2.8m"
           field-of-view="30deg"
           ar
-          ar-modes="scene-viewer webxr"
+          ar-modes="webxr scene-viewer"
           ar-scale="auto"
           interaction-prompt="auto"
           loading="eager">
@@ -145,6 +145,13 @@
         });
         viewer.addEventListener("load", () => {
           say("🦄 La licorne est prête ! Tu peux la faire tourner avec ton doigt.");
+        });
+        viewer.addEventListener("ar-status", (event) => {
+          if (event.detail?.status === "failed") {
+            say("La réalité augmentée n’a pas démarré. Ouvre cette page directement dans Chrome et vérifie que les Services Google Play pour la RA sont à jour.");
+          } else if (event.detail?.status === "not-presenting" && viewer.loaded) {
+            say("🦄 La licorne est prête ! Tu peux la faire tourner avec ton doigt.");
+          }
         });
         viewer.addEventListener("error", (event) => {
           if (event.detail && event.detail.type === "webglcontextlost") {

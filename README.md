@@ -22,7 +22,7 @@ Le dépôt contient un workflow GitHub Actions (`.github/workflows/deploy-pages.
 
 1. Scanne le QR code avec l'appareil photo ou Google Lens.
 2. Ouvre le lien avec Chrome.
-3. Appuie sur **« La faire apparaître dans ma chambre »**.
+3. Appuie sur **« La faire apparaître dans ma chambre »**. Le site essaie d'abord WebXR dans Chrome, puis Scene Viewer si nécessaire.
 4. Suis les instructions affichées pour placer la licorne dans la pièce.
 
 La vue 3D fonctionne dans un navigateur moderne. La réalité augmentée native dépend de la compatibilité ARCore de la tablette Android ainsi que des services Google Play pour la réalité augmentée. Si l'AR n'est pas prise en charge, le modèle reste visible et manipulable en 3D.
