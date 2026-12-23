@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6eaff">
+  <meta name="description" content="Une petite surprise magique en 3D et en réalité augmentée.">
+  <title>Une surprise magique ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <style>
+    :root { --ink:#55446f; --pink:#ffb6d8; --purple:#bda4ff; --mint:#b8f1e4; --cream:#fffaf0; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); font-family:'Nunito',system-ui,sans-serif; background:radial-gradient(circle at 15% 8%,#fff 0 5%,transparent 23%),radial-gradient(circle at 90% 20%,#fff4fa 0 7%,transparent 25%),linear-gradient(145deg,#fff1f8,#f1ebff 50%,#e9fff9); min-height:100vh; }
+    .wrap { width:min(1040px,94vw); margin:0 auto; padding:24px 0 48px; }
+    header { text-align:center; padding:12px 12px 18px; }
+    .eyebrow { display:inline-block; padding:7px 15px; border-radius:999px; background:#fff; box-shadow:0 6px 20px #9079b51b; font-weight:900; letter-spacing:.04em; font-size:.78rem; }
+    h1 { font-family:'Baloo 2',cursive; font-size:clamp(2.35rem,7vw,4.7rem); line-height:.98; margin:17px 0 8px; color:#8d68cf; text-shadow:0 3px 0 #fff; }
+    .subtitle { max-width:620px; margin:0 auto; font-size:1.08rem; line-height:1.55; font-weight:800; }
+    .main-card { background:#ffffffd9; border:2px solid #fff; border-radius:34px; padding:clamp(14px,3vw,28px); box-shadow:0 18px 55px #8f76b51c; }
+    .model-stage { position:relative; border-radius:26px; overflow:hidden; background:radial-gradient(ellipse at 50% 70%,#fff 0 18%,transparent 54%),linear-gradient(150deg,#f8eaff,#e9faff 55%,#fff3fa); min-height:430px; }
+    model-viewer { display:block; width:100%; height:clamp(370px,60vw,570px); --poster-color:transparent; background:transparent; }
+    #ar-button { border:0; border-radius:999px; padding:13px 19px; background:linear-gradient(100deg,#a889f6,#f08fca); color:white; box-shadow:0 8px 20px #9a7acb4b; font:900 1rem 'Nunito',sans-serif; cursor:pointer; position:absolute; bottom:18px; left:50%; transform:translateX(-50%); white-space:nowrap; }
+    #ar-button:focus-visible, a:focus-visible { outline:4px solid #6f54b4; outline-offset:3px; }
+    .hint { margin:13px auto 0; text-align:center; color:#76668e; font-weight:800; font-size:.93rem; }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:20px; }
+    .step { border-radius:20px; background:#fff; padding:15px 13px; text-align:center; box-shadow:0 7px 20px #9b83b414; }
+    .step .emoji { font-size:1.65rem; display:block; margin-bottom:5px; }
+    .step strong { display:block; font-family:'Baloo 2',cursive; font-size:1.13rem; color:#8b68c9; }
+    .step span:last-child { display:block; font-size:.88rem; line-height:1.35; font-weight:700; margin-top:3px; }
+    .message { text-align:center; font-family:'Baloo 2',cursive; font-size:1.32rem; margin:22px 4px 8px; color:#a66ac0; }
+    .tiny { text-align:center; font-size:.78rem; line-height:1.45; color:#877a97; margin:10px auto 0; max-width:650px; }
+    footer { text-align:center; font-size:.8rem; color:#9486a4; padding:20px 10px 0; }
+    @media (max-width:640px) { .steps{grid-template-columns:1fr;} .step{display:flex;align-items:center;text-align:left;gap:12px;padding:12px 15px;} .step .emoji{margin:0;font-size:1.8rem;} .step strong{font-size:1.05rem;} .model-stage{min-height:360px;} }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <span class="eyebrow">🎁 UNE SURPRISE SECRET SANTA 🎁</span>
+      <h1>Une licorne magique !</h1>
+      <p class="subtitle">Elle est toute petite, toute mignonne… et elle attend de découvrir ta chambre. ✨</p>
+    </header>
+
+    <section class="main-card" aria-label="Licorne en trois dimensions">
+      <div class="model-stage">
+        <model-viewer
+          id="unicorn"
+          src="assets/licorne-magique.glb"
+          alt="Une petite licorne blanche aux crins roses, violets et menthe, avec une corne dorée, debout sur un nuage."
+          camera-controls
+          auto-rotate
+          rotation-per-second="18deg"
+          shadow-intensity="1"
+          shadow-softness="0.9"
+          exposure="1.05"
+          environment-image="neutral"
+          camera-orbit="0deg 72deg 2.8m"
+          field-of-view="30deg"
+          ar
+          ar-modes="scene-viewer webxr"
+          ar-scale="auto"
+          interaction-prompt="auto"
+          loading="eager">
+          <button slot="ar-button" id="ar-button">✨ La faire apparaître dans ma chambre</button>
+          <div slot="poster" style="font-weight:900;padding:25px;text-align:center;">Préparation de la magie… ✨</div>
+        </model-viewer>
+      </div>
+      <p class="hint">Tu peux faire tourner la licorne avec ton doigt pour la regarder sous tous les angles.</p>
+      <div class="steps">
+        <div class="step"><span class="emoji">👆</span><div><strong>1. Regarde-la</strong><span>Fais tourner le modèle en 3D.</span></div></div>
+        <div class="step"><span class="emoji">📱</span><div><strong>2. Appuie sur le bouton</strong><span>Choisis « Voir dans mon espace » si Android le propose.</span></div></div>
+        <div class="step"><span class="emoji">🌈</span><div><strong>3. Pose-la dans la pièce</strong><span>Déplace la tablette doucement pour trouver une surface.</span></div></div>
+      </div>
+      <p class="message">✨ Pssst… elle est venue spécialement pour toi ! ✨</p>
+      <p class="tiny">La réalité augmentée dépend de la compatibilité de la tablette Android. Si elle n'est pas compatible, la licorne reste visible et manipulable en 3D sur cette page.</p>
+    </section>
+    <footer>Une petite création magique faite avec beaucoup d'imagination 💗</footer>
+  </main>
+</body>
+</html>
