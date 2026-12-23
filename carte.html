@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Carte Secret Santa - Licorne magique</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:linear-gradient(135deg,#fff0f8,#f0eaff 55%,#eafff8);font-family:Nunito,sans-serif;color:#604c7b}
+    .card{width:min(720px,100%);background:#fff;border:7px solid #fff;border-radius:34px;box-shadow:0 20px 70px #8166ad2a;overflow:hidden;text-align:center;position:relative}
+    .inside{border:2px dashed #e2c9f8;border-radius:25px;margin:9px;padding:28px 18px 24px}
+    .stars{font-size:1.6rem;letter-spacing:9px;color:#edb4da}.label{display:inline-block;background:#f7ecff;border-radius:99px;padding:7px 15px;font-size:.8rem;font-weight:900;letter-spacing:.08em;margin:12px 0}
+    h1{font:800 clamp(2.3rem,7vw,4rem)/.98 'Baloo 2',cursive;color:#986fd2;margin:8px 0 5px}
+    .sub{font-weight:800;font-size:1.08rem;margin:6px auto 20px;max-width:460px}
+    #qrcode{width:218px;height:218px;margin:0 auto 13px;padding:10px;background:#fff;border:2px solid #f0e4fa;border-radius:18px;display:grid;place-items:center}
+    #qrcode img,#qrcode canvas{width:194px!important;height:194px!important}
+    .scan{font:800 1.25rem 'Baloo 2',cursive;color:#9b6fc8;margin:8px 0 2px}
+    .status{font-size:.87rem;font-weight:700;color:#8b7b9d;overflow-wrap:anywhere;max-width:500px;margin:8px auto 0}
+    .print{border:0;border-radius:999px;padding:13px 22px;background:linear-gradient(90deg,#a88af0,#f09acb);color:white;font:900 1rem Nunito;cursor:pointer;margin:20px auto 3px;display:block}
+    .instructions{font-size:.82rem;line-height:1.5;color:#8e829b;margin:14px auto 0;max-width:500px}
+    @media print{body{background:white;padding:0}.card{width:100%;max-width:720px;box-shadow:none;border:0}.inside{margin:0;min-height:95vh;display:flex;flex-direction:column;justify-content:center}.print,.instructions{display:none}}
+  </style>
+</head>
+<body>
+  <main class="card"><div class="inside">
+    <div class="stars">✦ ✧ ✦ ✧ ✦</div>
+    <div class="label">UN PETIT CADEAU MAGIQUE</div>
+    <h1>Une surprise<br>t'attend !</h1>
+    <p class="sub">Scanne ce code avec ta tablette Android… et découvre ta licorne magique ! 🦄</p>
+    <div id="qrcode" aria-label="Code QR vers la surprise"></div>
+    <div class="scan">📱 SCANNE-MOI !</div>
+    <p class="status" id="status">Création du QR code…</p>
+    <div class="stars" style="margin-top:20px">♡ ♡ ♡</div>
+    <button class="print" onclick="window.print()">🖨️ Imprimer la carte</button>
+    <p class="instructions">Cette carte doit être ouverte après la publication du site en ligne. Le QR code se crée automatiquement avec l'adresse de la surprise.</p>
+  </div></main>
+  <script>
+    const target = new URL('./index.html', window.location.href).href;
+    const qrBox = document.getElementById('qrcode');
+    const status = document.getElementById('status');
+    if (location.protocol === 'file:') {
+      status.textContent = 'Le QR code final apparaîtra après la mise en ligne du site.';
+      qrBox.textContent = 'QR';
+      qrBox.style.font = '900 3rem Nunito';
+      qrBox.style.color = '#c49be8';
+    } else if (typeof QRCode !== 'undefined') {
+      new QRCode(qrBox, { text: target, width: 194, height: 194, colorDark: '#44345d', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.H });
+      status.textContent = 'Le code ouvre directement la surprise sur ' + new URL(target).host;
+    } else {
+      status.textContent = 'Impossible de charger le générateur de QR code. Vérifie ta connexion Internet.';
+    }
+  </script>
+</body>
+</html>
