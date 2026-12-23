@@ -152,11 +152,20 @@
           }
         });
 
+        // The CDN can load before this inline script runs. Check the current state too.
+        if (customElements.get("model-viewer")) {
+          say(viewer.loaded
+            ? "🦄 La licorne est prête ! Tu peux la faire tourner avec ton doigt."
+            : "✨ Le moteur 3D est prêt. Chargement de la licorne…");
+        }
+
         setTimeout(() => {
           if (!customElements.get("model-viewer")) {
             say("Le moteur 3D ne répond pas. Le réseau de la tablette bloque peut-être le CDN.");
-          } else if (!viewer.loaded) {
-            say("Le moteur 3D est prêt, mais le modèle ne se charge pas. Essaie de recharger la page.");
+          } else if (viewer.loaded) {
+            say("🦄 La licorne est prête ! Tu peux la faire tourner avec ton doigt.");
+          } else {
+            say("Le moteur 3D est prêt, mais le modèle ne se charge pas. Vérifie ta connexion et ouvre directement le fichier 3D pour tester.");
           }
         }, 12000);
       })();
